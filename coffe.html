@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>Star Coffee Shop - Mingəçevir</title>    
+    <link rel="stylesheet" href="coffe.css">    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Menyunun mərkəzdə olması, oxunurluq və şriftin böyüdülməsi */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        body.dark-theme header {
+            background: #1a1a1a;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            flex-grow: 1;
+        }
+        .nav-link {
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem; /* Şrift böyüdüldü */
+            font-weight: 600;    /* Daha qalın və qabarıq edildi */
+            color: #1a0f0a;      /* Tam görünən tünd rəng */
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #8c6a5c;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #8c6a5c;
+        }
+        body.dark-theme .nav-link {
+            color: #ffffff; /* Qaranlıq rejimdə tam ağ və parlaq */
+        }
+        body.dark-theme .nav-link:hover, body.dark-theme .nav-link.active {
+            color: #d4b2a7;
+        }
+
+        /* Header Düymələri (Rejim və Səbət Düyməsinin Görünüşü) */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .theme-btn, .cart-btn {
+            background: #fdfbf7;
+            border: 1px solid rgba(140, 106, 92, 0.2);
+            color: #8c6a5c;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .theme-btn:hover, .cart-btn:hover {
+            background: #8c6a5c;
+            color: #fff;
+            transform: scale(1.05);
+        }
+        #cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4d4d;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        body.dark-theme .theme-btn, body.dark-theme .cart-btn {
+            background: #2d2d2d;
+            border-color: rgba(255,255,255,0.1);
+            color: #d4b2a7;
+        }
+        body.dark-theme .theme-btn:hover, body.dark-theme .cart-btn:hover {
+            background: #d4b2a7;
+            color: #1a1a1a;
+        }
+        
+        /* Modern Xidmət Kartları (Saat, Wifi, Çatdırılma üçün xüsusi dizayn) */
+        .philosophy-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            padding: 0 20px;
+        }
+        .philosophy-card {
+            background: #fdfbf7;
+            border: 1px solid rgba(140, 106, 92, 0.15);
+            padding: 35px 30px;
+            border-radius: 4px; /* Minimalist kəskin künclü dizayn */
+            text-align: left;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .philosophy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: #8c6a5c;
+            transition: height 0.3s ease;
+        }
+        .philosophy-card:hover::before {
+            height: 100%;
+        }
+        .philosophy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(140, 106, 92, 0.08);
+        }
+        .philosophy-card i {
+            font-size: 1.8rem;
+            color: #8c6a5c;
+            margin-bottom: 20px;
+        }
+        .philosophy-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2b1810;
+            margin-bottom: 12px;
+        }
+        .philosophy-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: #705c53;
+            line-height: 1.6;
+            margin: 0;
+        }
+            background: #1e1e1e;
+            border-color: rgba(255,255,255,0.05);
+        }
+        
+        body.dark-theme .philosophy-card h3 { color: #f5f0eb; }
+        body.dark-theme .philosophy-card p { color: #b0a59e; }
+    </style>
+</head>    
+<body>
+    
+
+    <header>        
+        <div class="logo" style="font-family: 'Poppins', sans-serif; font-weight: 700; color: #8c6a5c;"><i class="fas fa-coffee"></i> COFFEE HOUSE</div>        
+        <nav>            
+            <a href="#home" class="nav-link active">Ana Səhifə</a>            
+            <a href="#about" class="nav-link">Haqqımızda</a>            
+            <a href="#menu" class="nav-link">Menyu</a>            
+            <a href="#contact" class="nav-link">Əlaqə</a>        
+        </nav>    
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+            <button id="cart-toggle" class="cart-btn">
+                <i class="fas fa-shopping-basket"></i>
+                <span id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero scroll-animate">        
+        <div class="hero-content">            
+            <h1>Gününüzə dadlı bir kofe ilə başlayın</h1>            
+            <p>Hər dənədə sevgi və peşəkarlık var.</p>            
+            <a href="#menu" class="btn">Menyunu Kəşf Et</a>        
+        </div>    
+    </section>
+
+    <section id="about" class="about scroll-animate" style="padding: 100px 0; background: #fff;">        
+        <div class="container" style="max-width: 1100px; margin: 0 auto; text-align: center;">            
+            <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #2b1810; margin-bottom: 20px;">Haqqımızda</h2>            
+            <p style="font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: #705c53; max-width: 700px; margin: 0 auto 40px auto; line-height: 1.8;">
+                Biz 2026-cı ildən bəri Mingəçevirdə ən premium kofe dənələrini seçərək sizin üçün sənət əsərinə çeviririk. Rahat atmosfer, minimalist dizayn və unudulmaz dad burada birləşir.
+            </p>        
+            
+            <!-- MODERN SAAT, WIFİ VƏ ÇATDIRILMA BLOKLARI -->
+            <div class="philosophy-container">
+                <div class="philosophy-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>İş Saatlarımız</h3>
+                    <p>Hər gün fasiləsiz olaraq saat 08:00-dan 23:00-dək isti kofe və təzə şirniyyatlarla xidmətinizdəyik.</p>
+                </div>
+                <div class="philosophy-card">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Yüksək Sürətli Wi-Fi</h3>
+                    <p>Məkanımızda rahat işləmək, dərslərinizlə məşğul olmaq və ya onlayn qalmaq üçün pulsuz və sürətli internet aktivdir.</p>
+                </div>
+                <div class="philosophy-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Sürətli Çatdırılma</h3>
+                    <p>Mingəçevir daxilində sevdiyiniz dadlar unikal qablaşdırma ilə tam temperaturunda və qısa zamanda qapınızda olur.</p>
+                </div>
+            </div>
+        </div>    
+    </section>
+
+    <style>
+        body.dark-theme #about { background: #121212 !important; }
+        body.dark-theme #about h2 { color: #f5f0eb !important; }
+        body.dark-theme #about p { color: #b0a59e !important; }
+    </style>
+
+    <section id="menu" class="menu scroll-animate">        
+        <div class="container">            
+            <h2>Menyumuz</h2>            
+            <p class="section-subtitle">Hər dadın öz hekayəsi var</p>                        
+            
+            <h3><i class="fas fa-mug-hot"></i> Xüsusi Kofe Naxışları (Latte Art)</h3>            
+            <div class="menu-grid">                                
+                
+                <div class="menu-item animate-hover">                    
+                    <div class="menu-img-wrapper">                        
+                        <img src="images/kalpcoffe.jpg" alt="Ürək Naxışı">                    
+                    </div>                    
+                    <h3>"Klassik Ürək" Naxışı</h3>                    
+                    <p>Sizin üçün sevgi ilə hazırlanan incə süd köpüyü sənəti.</p>                    
+                    <span>5.00 AZN</span>                
+                    <button class="order-btn" onclick="addToCart('Ürək Naxışlı Latte', 5.00)">Sifariş Et</button>
+                </div>
+
+                <div class="menu-item animate-hover">                    
+                    <div class="menu-img-wrapper">                        
+                        <img src="images/yarpaq.webp" alt="Yarpaq Naxışı">                    
+                    </div>                    
+                    <h3>"Rosetta" (Yarpaq)</h3>                    
+                    <p>Klassik İtalyan tərzi, baristanın peşəkar toxunuşu.</p>                    
+                    <span>5.00 AZN</span>                
+                    <button class="order-btn" onclick="addToCart('Rosetta Naxışlı Latte', 5.00)">Sifariş Et</button>
+                </div>
+
+                <div class="menu-item animate-hover">                    
+                    <div class="menu-img-wrapper">                        
+                        <img src="images/tulipcoffe.jpg" alt="Lalə Naxışı">                    
+                    </div>                    
+                    <h3>"Lalə" (Tulip)</h3>                    
+                    <p>Qat-qat estetik görünüş və yumşaq süd dadının harmoniyası.</p>                    
+                    <span>5.30 AZN</span>                
+                    <button class="order-btn" onclick="addToCart('Lalə Naxışlı Latte', 5.30)">Sifariş Et</button>
+                </div>
+            </div>
+            
+         
+
+        </div>    
+    </section>
+
+    <section class="full-menu scroll-animate" style="background: #faf6f0; padding: 110px 0;">
+        <style>
+            .modern-menu-title { font-family: 'Poppins', sans-serif; font-size: 2.6rem; font-weight: 700; color: #2b1810; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; text-align: center; }
+            .modern-menu-subtitle { font-family: 'Poppins', sans-serif; font-size: 1rem; color: #705c53; margin-bottom: 55px; text-align: center; font-weight: 400; }
+            .search-container { max-width: 550px; margin: 0 auto 65px auto; padding: 0 20px; position: relative; }
+            .search-container input { width: 100%; padding: 16px 22px 16px 55px; border-radius: 18px; border: 1px solid rgba(140, 106, 92, 0.25); font-family: 'Poppins', sans-serif; font-size: 1rem; outline: none; background: #ffffff; box-shadow: 0 4px 20px rgba(43,24,16,0.03); transition: all 0.3s ease; }
+            .search-container input:focus { border-color: #8c6a5c; box-shadow: 0 6px 25px rgba(140,106,92,0.12); }
+            .search-container i { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); color: #8c6a5c; font-size: 1.2rem; }
+            
+            .modern-menu-grid { 
+                max-width: 1280px; 
+                margin: 0 auto; 
+                padding: 0 24px;
+                display: grid; 
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+                gap: 45px; 
+            }
+            
+            .modern-menu-card { 
+                background: #ffffff;
+                border-radius: 26px; 
+                padding: 40px 35px; 
+                box-shadow: 0 12px 40px rgba(43, 24, 16, 0.03); 
+                border: 1px solid rgba(140, 106, 92, 0.09); 
+                transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            .full-menu.show .modern-menu-card { opacity: 1; transform: translateY(0); }
+            .full-menu.show .modern-menu-card:nth-child(1) { transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s; }
+            .full-menu.show .modern-menu-card:nth-child(2) { transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) 0.25s; }
+            .full-menu.show .modern-menu-card:nth-child(3) { transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) 0.4s; }
+            .full-menu.show .modern-menu-card:nth-child(4) { transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) 0.55s; }
+            
+            .modern-menu-card:hover { transform: translateY(-8px); box-shadow: 0 22px 55px rgba(140, 106, 92, 0.1); border-color: rgba(140, 106, 92, 0.3); }
+            .modern-card-header { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(140, 106, 92, 0.12); padding-bottom: 18px; margin-bottom: 28px; }
+            .modern-card-header i { font-size: 1.4rem; color: #8c6a5c; }
+            .modern-card-header h3 { font-size: 1.4rem; font-weight: 600; color: #2b1810; margin: 0; letter-spacing: 0.5px; }
+            
+            .modern-menu-list { list-style: none; padding: 0; margin: 0; }
+            .modern-menu-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 12px; cursor: pointer; transition: transform 0.2s ease; }
+            .modern-menu-item:hover { transform: translateX(5px); }
+            .modern-item-details { display: flex; align-items: baseline; flex-grow: 1; overflow: hidden; }
+            .modern-item-name { font-size: 1.05rem; font-weight: 500; color: #3d2519; padding-right: 8px; white-space: nowrap; transition: color 0.2s; }
+            .modern-menu-item:hover .modern-item-name { color: #8c6a5c; }
+            .modern-item-line { flex-grow: 1; border-bottom: 1px dashed rgba(140, 106, 92, 0.18); margin: 0 4px; position: relative; top: -4px; }
+            .modern-item-price { font-size: 1.05rem; font-weight: 600; color: #4a3728; padding-left: 8px; white-space: nowrap; }
+            .modern-add-btn { background: #fdfbf7; color: #8c6a5c; border: 1px solid rgba(140, 106, 92, 0.15); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); flex-shrink: 0; }
+            .modern-add-btn:hover { background: #8c6a5c; color: #ffffff; border-color: #8c6a5c; transform: scale(1.1); }
+            
+            body.dark-theme .full-menu { background: #121212 !important; }
+            body.dark-theme .search-container input { background: #1e1e1e; border-color: rgba(255,255,255,0.1); color: #fff; }
+            body.dark-theme .modern-menu-card { background: #1e1e1e; border-color: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 35px rgba(0,0,0,0.2); }
+            body.dark-theme .modern-menu-title { color: #f5f0eb; }
+            body.dark-theme .modern-menu-subtitle { color: #b0a59e; }
+            body.dark-theme .modern-card-header h3 { color: #f5f0eb; }
+            body.dark-theme .modern-card-header { border-bottom-color: rgba(255,255,255,0.08); }
+            body.dark-theme .modern-item-name { color: #e0d5cc; }
+            body.dark-theme .modern-item-price { color: #f5f0eb; }
+            body.dark-theme .modern-item-line { border-bottom-color: rgba(255,255,255,0.08); }
+            body.dark-theme .modern-add-btn { background: #2d2d2d; color: #d4b2a7; border-color: rgba(255,255,255,0.08); }
+        </style>
+
+        <div class="container">            
+            <h2 class="modern-menu-title">Seçilmiş Ləzzətlər</h2>            
+            <p class="modern-menu-subtitle">Sizin üçün hər fəsildə təzə və dadlı</p>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="menuSearch" onkeyup="filterMenu()" placeholder="Menyuda istədiyiniz təamı axtarın...">
+            </div>
+            
+            <div class="modern-menu-grid" id="full-menu-grid">                                
+                <div class="modern-menu-card" data-category="kofe">                    
+                    <div class="modern-card-header">
+                        <i class="fas fa-coffee"></i>
+                        <h3>Qəhvələr</h3>
+                    </div>
+                    <ul class="modern-menu-list">                        
+                        <li class="modern-menu-item" onclick="openProductModal('Espresso', '3.00 AZN', 'Klassik tünd italyan qəhvəsi. 100% Arabika dənələrindən təzə çəkilmiş unikal dad.', 'images/espresso.jpg.jpeg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Espresso</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">3.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Espresso', 3.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Americano', '3.50 AZN', 'İki porsiya espressonun isti su ilə yumşaldılmış klassik forması.', 'images/americano.jpg.jpeg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Americano</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">3.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Americano', 3.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Cappuccino', '4.50 AZN', 'Espresso, isti süd və bol süd köpüyünün bərabər nisbətdə mükəmməl harmoniyası.', 'images/capicino.jpg.jpeg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Cappuccino</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">4.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Cappuccino', 4.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Latte', '4.50 AZN', 'Bol qaynar süd, yüngül süd köpüyü və zərif espressonun birləşməsi.', 'images/latte.jpg.jpeg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Latte</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">4.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Latte', 4.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Italiano', '5.00 AZN', 'Gizli şərbət və xüsusi barista toxunuşu ilə hazırlanan premium İtalyan üslublu kofe.', 'images/italyano.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Italiano</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">5.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Italiano (Xüsusi)', 5.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Mocha', '5.00 AZN', 'Şokolad sevənlər üçün espresso, isti süd və xalis şokolad sousunun unudulmaz vəhdəti.', 'images/mocha.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Mocha</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">5.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Mocha', 5.00)"><i class="fas fa-plus"></i></button>
+                        </li>                    
+                    </ul>                
+                </div>
+
+                <div class="modern-menu-card" data-category="sirniyyat">                    
+                    <div class="modern-card-header">
+                        <i class="fas fa-birthday-cake"></i>
+                        <h3>Şirniyyatlar</h3>
+                    </div>
+                    <ul class="modern-menu-list">                        
+                        <li class="modern-menu-item" onclick="openProductModal('San Sebastian', '6.00 AZN', 'Mərkəzi tam axıcı, üstü ideal dərəcədə yanmış lüks Belçika şokoladlı çizkeyk.', 'images/sansebastian.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">San Sebastian</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">6.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('San Sebastian', 6.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Quş Südü', '4.50 AZN', 'Ağızda əriyən yüngül sufle və üzəri xalis şokolad qatı ilə bəzədilmiş retro tort.', 'images/qus sudu.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Quş Südü</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">4.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Quş Südü', 4.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Polca', '4.00 AZN', 'Xüsusi kremi və pudra şəkəri ilə hazırlanan zərif fransız pirojnası.', 'images/polca.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Polca</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">4.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Polca', 4.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Ballı Tort', '4.50 AZN', 'Təbii bal və xüsusi bişmiş krem qatlarından ibarət klassik ev üsulu ballı tort.', 'images/ballitort.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Ballı Tort</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">4.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Ballı Tort', 4.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Kek Tort', '3.50 AZN', 'Gündəlik təzə bişən, kofe ilə mükəmməl gedən meyvəli və şokoladlı ev keki.', 'images/kek.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Kek Tort</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">3.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Kek Tort', 3.50)"><i class="fas fa-plus"></i></button>
+                        </li>                    
+                    </ul>                
+                </div>
+
+                <div class="modern-menu-card" data-category="fastfood">                    
+                    <div class="modern-card-header">
+                        <i class="fas fa-hamburger"></i>
+                        <h3>Fast Food</h3>
+                    </div>
+                    <ul class="modern-menu-list">                        
+                        <li class="modern-menu-item" onclick="openProductModal('Burger', '6.50 AZN', 'Xüsusi burger çörəyində, 100% dana əti, təzə tərəvəzlər və xüsusi sous.', 'images/burger.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Burger</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">6.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Burger', 6.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Pizza', '9.00 AZN', 'Nazik xəmirdə bol mozzarella pendiri, təbii tomat sousu və italyan ədviyyatları.', 'images/pizza.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Pizza (Margarita)</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">9.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Pizza Margarita', 9.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Tost', '3.50 AZN', 'Xüsusi tost çörəyində kərə yağı, kaşar pendiri və lüks dana salamı ilə isti qəlyanaltı.', 'images/tost.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Tost</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">3.50 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Tost', 3.50)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Kartof Fri', '3.00 AZN', 'Qızılı rəngdə qızardılmış, kənarları xırtıldayan, içi yumşaq premium kartof fri.', 'images/kartof.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Kartof Fri</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">3.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Kartof Fri', 3.00)"><i class="fas fa-plus"></i></button>
+                        </li>                    
+                    </ul>                
+                </div>
+
+                <div class="modern-menu-card" data-category="ickiler">                    
+                    <div class="modern-card-header">
+                        <i class="fas fa-glass-whiskey"></i>
+                        <h3>İçkilər</h3>
+                    </div>
+                    <ul class="modern-menu-list">                        
+                        <li class="modern-menu-item" onclick="openProductModal('Sarı Qız Su', '2.00 AZN', 'Təbii mineral elementlərlə zəngin, buzlu və təravətləndirici Sarı Qız qazlı suyu.', 'images/sariqiz.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Sarı Qız Su</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">2.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Sarı Qız Su', 2.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Coca-Cola', '2.00 AZN', 'Sərinləmək üçün orijinal dadında buzlu şüşə Coca-Cola.', 'images/cola.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Coca-Cola</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">2.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Coca-Cola', 2.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Fanta', '2.00 AZN', 'Bol portağal dadı ilə yayın və qışın imtina edilməz soyuq içkisi.', 'images/fanta.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Fanta</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">2.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Fanta', 2.00)"><i class="fas fa-plus"></i></button>
+                        </li>                        
+                        <li class="modern-menu-item" onclick="openProductModal('Limonad', '4.00 AZN', 'Təbii sıxılmış limon şirəsi, təzə nanə və xüsusi ev üsulu hazırlanan təravətli limonad.', 'images/limonad.jpg')">
+                            <div class="modern-item-details">
+                                <span class="modern-item-name">Limonad</span>
+                                <span class="modern-item-line"></span>
+                            </div>
+                            <span class="modern-item-price">4.00 AZN</span>
+                            <button class="modern-add-btn" onclick="event.stopPropagation(); addToCart('Ev Limonadı', 4.00)"><i class="fas fa-plus"></i></button>
+                        </li>                    
+                    </ul>                
+                </div>
+            </div>
+        </div>    
+    </section>
+    <!-- Gizli Rəylər və Rəy Yazma Bölməsi -->
+<div class="reviews-section-wrapper" style="text-align: center; margin: 40px 20px;">
+    <button onclick="toggleReviewsSection()" class="classical-toggle-btn">
+        <i class="fas fa-comments"></i> Müştəri Rəyləri və Rəy Yaz
+    </button>
+    
+    <div id="hidden-reviews-section" class="hidden-reviews-box" style="display: none; margin-top: 30px; text-align: left;">
+        <div class="container" style="max-width: 900px; margin: 0 auto;">
+            
+            <h3 style="font-family: 'Times New Roman', Times, serif; font-size: 26px; color: #3b2f2f; margin-bottom: 20px; text-align: center; font-weight: normal;">Qonaqlarımızın Düşüncələri</h3>
+            
+            <!-- Mövcud Rəylər Siyahısı -->
+            <div id="reviews-container" class="reviews-grid" style="margin-bottom: 40px;">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Mingəçevirdə ən sakit, ən təmkinli və keyfiyyətli qəhvəxanası. Xüsusilə Kapuçino unikal idi."</p>
+                    <span class="review-author">— Elnur Məmmədov</span>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Klassik dizayn, zərif musiqi və çox nəzakətli xidmət. Hər kəsə tövsiyə edirəm."</p>
+                    <span class="review-author">— Aysel Quliyeva</span>
+                </div>
+            </div>
+
+            <!-- Yeni Rəy Yazma Forması -->
+            <div class="add-review-box" style="background: #ffffff; padding: 30px; border: 1px solid #d4c5b9; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+                <h3 style="font-family: 'Times New Roman', Times, serif; font-size: 22px; color: #3b2f2f; margin-bottom: 20px; text-align: center;">Təəssüratınızı Bölüşün</h3>
+                
+                <form id="review-form" onsubmit="submitReview(event)">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-family: 'Times New Roman', Times, serif; color: #5c4033; margin-bottom: 5px;">Adınız və Soyadınız:</label>
+                        <input type="text" id="reviewer-name" required placeholder="Məs: Əli Əliyev" style="width: 100%; padding: 10px; border: 1px solid #d4c5b9; font-family: 'Times New Roman', Times, serif; outline: none;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; font-family: 'Times New Roman', Times, serif; color: #5c4033; margin-bottom: 5px;">Qiymətləndirmə:</label>
+                        <select id="reviewer-rating" style="width: 100%; padding: 10px; border: 1px solid #d4c5b9; font-family: 'Times New Roman', Times, serif; outline: none; background: white;">
+                            <option value="★★★★★">★★★★★ (Əla - 5 Ulduz)</option>
+                            <option value="★★★★☆">★★★★☆ (Yaxşı - 4 Ulduz)</option>
+                            <option value="★★★☆☆">★★★☆☆ (Orta - 3 Ulduz)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; font-family: 'Times New Roman', Times, serif; color: #5c4033; margin-bottom: 5px;">Rəyiniz:</label>
+                        <textarea id="reviewer-text" rows="4" required placeholder="Bizim haqqımızda düşüncələrinizi yazın..." style="width: 100%; padding: 10px; border: 1px solid #d4c5b9; font-family: 'Times New Roman', Times, serif; outline: none; resize: vertical;"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-review-btn">Rəyi Göndər</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+    <!-- ƏLAQƏ BÖLMƏSİ -->
+    <section id="contact" class="contact scroll-animate" style="padding: 100px 0; background: #fff;">
+        <style>
+            .contact-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 24px; text-align: center; }
+            .contact-title { font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #2b1810; margin-bottom: 15px; }
+            .contact-subtitle { font-family: 'Poppins', sans-serif; color: #705c53; margin-bottom: 50px; font-size: 1.05rem; }
+            .contact-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; }
+            .contact-display-card { background: #fdfbf7; border: 1px solid rgba(140, 106, 92, 0.12); padding: 40px 20px; border-radius: 16px; transition: all 0.3s ease; }
+            .contact-display-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(140,106,92,0.06); border-color: #8c6a5c; }
+            .contact-display-card i { font-size: 2rem; color: #8c6a5c; margin-bottom: 20px; }
+            .contact-display-card h4 { font-family: 'Poppins', sans-serif; font-size: 1.3rem; color: #2b1810; margin-bottom: 10px; font-weight: 600; }
+            .contact-display-card p { font-family: 'Poppins', sans-serif; color: #554137; font-size: 1rem; margin: 0; line-height: 1.5; }
+            
+            body.dark-theme #contact { background: #121212 !important; }
+            body.dark-theme .contact-title { color: #f5f0eb; }
+            body.dark-theme .contact-subtitle { color: #b0a59e; }
+            body.dark-theme .contact-display-card { background: #1e1e1e; border-color: rgba(255,255,255,0.05); }
+            body.dark-theme .contact-display-card h4 { color: #f5f0eb; }
+            body.dark-theme .contact-display-card p { color: #d0c4bc; }
+        </style>
+        
+       <div class="contact-wrapper">
+            <h2 class="contact-title">Bizimlə Əlaqə</h2>
+            <p class="contact-subtitle">İstənilən sualınız və ya xüsusi sifarişləriniz üçün hər zaman xidmətinizdəyik.</p>
+            
+            <div class="contact-cards-grid">
+                <div class="contact-display-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Məkanımız</h4>
+                    <p>
+                        <a href="https://www.google.com/maps/place/Mozaik+Art+Cafe/@40.7701769,47.0542592,473m/" target="_blank" style="color: inherit; text-decoration: none;">
+                            İslam Zadə Küçəsi,<br>Mingəçevir, Azərbaycan
+                        </a>
+                    </p>
+                </div>
+                
+                <div class="contact-display-card">
+                <i class="fas fa-phone"></i>
+                <h4>Telefon Ünvanımız</h4>
+                <p>
+                    <a href="tel:+994703710777" style="color: inherit; text-decoration: none; font-weight: bold;">
+                        +994 70 371 07 77
+                    </a>
+                    <br>Zənglərinizi gözləyirik
+                </p>
+            </div>
+
+            <div class="contact-display-card">
+                <i class="fas fa-envelope"></i>
+                <h4>Rəsmi E-Poçt</h4>
+                <p>
+                    <a href="mailto:info@RRcoffeshope.com" style="color: inherit; text-decoration: none; font-weight: bold;">
+                        info@RRcoffeshope.com
+                    </a>
+                    <br>7/24 onlayn dəstək
+                </p>
+            </div>
+            </div>
+        </div>
+    </section>
+    <!-- SƏBƏT YAN PANELİ (CSS TƏNZİMLƏNDİ VƏ AYDINLAŞDIRILDI) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <style>
+            .cart-sidebar { 
+                position: fixed; 
+                top: 0; 
+                right: -450px; 
+                width: 400px; 
+                height: 100%; 
+                background: #ffffff; 
+                box-shadow: -10px 0 35px rgba(0,0,0,0.15); 
+                z-index: 2500; 
+                transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+                padding: 30px; 
+                display: flex; 
+                flex-direction: column; 
+                font-family: 'Poppins', sans-serif;
+            }
+            .cart-sidebar.open { 
+                right: 0; 
+            }
+            .cart-header { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center; 
+                border-bottom: 1px solid rgba(140, 106, 92, 0.15); 
+                padding-bottom: 15px; 
+                margin-bottom: 20px; 
+            }
+            .cart-header h3 { 
+                margin: 0; 
+                color: #2b1810; 
+                font-weight: 600;
+                font-size: 1.3rem;
+            }
+            .close-cart { 
+                background: none; 
+                border: none; 
+                font-size: 1.4rem; 
+                color: #8c6a5c; 
+                cursor: pointer; 
+                transition: transform 0.2s;
+            }
+            .close-cart:hover {
+                transform: scale(1.1);
+            }
+            .cart-items-list { 
+                flex-grow: 1; 
+                overflow-y: auto; 
+                list-style: none; 
+                padding: 0; 
+                margin: 0; 
+            }
+            .cart-item { 
+                display: flex; 
+                justify-content: space-between; 
+                align-items: center; 
+                margin-bottom: 18px; 
+                padding-bottom: 15px; 
+                border-bottom: 1px dashed rgba(140, 106, 92, 0.15); 
+            }
+            .cart-item-info h4 { 
+                margin: 0 0 5px 0; 
+                color: #3d2519; 
+                font-size: 1.05rem; 
+                font-weight: 500;
+            }
+            .cart-item-info span { 
+                color: #8c6a5c; 
+                font-weight: 600; 
+            }
+            .remove-item { 
+                background: none; 
+                border: none; 
+                color: #ff4d4d; 
+                cursor: pointer; 
+                font-size: 1rem;
+                transition: transform 0.2s;
+            }
+            .remove-item:hover {
+                transform: scale(1.1);
+            }
+            .cart-footer { 
+                border-top: 1px solid rgba(140, 106, 92, 0.15); 
+                padding-top: 20px; 
+            }
+            .cart-total { 
+                display: flex; 
+                justify-content: space-between; 
+                font-size: 1.25rem; 
+                font-weight: 600; 
+                color: #2b1810; 
+                margin-bottom: 20px; 
+            }
+            body.dark-theme .cart-sidebar { 
+                background: #1e1e1e; 
+                color: #fff; 
+                box-shadow: -10px 0 35px rgba(0,0,0,0.4);
+            }
+            body.dark-theme .cart-header h3, 
+            body.dark-theme .cart-item-info h4, 
+            body.dark-theme .cart-total { 
+                color: #f5f0eb; 
+            }
+            body.dark-theme .cart-item {
+                border-bottom-color: rgba(255,255,255,0.08);
+            }
+        </style>
+        <div class="cart-header">
+            <h3>Sifariş Səbəti</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="cart-items-list" id="cart-items-list"></ul>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Cəmi:</span>
+                <span id="cart-total-price">0.00 AZN</span>
+            </div>
+            <button class="btn" style="width: 100%; border: none; padding: 15px; font-weight: 600; cursor: pointer; margin-top: 10px; background: #25D366; color: white;" onclick="sendWhatsAppOrder()">
+    <i class="fab fa-whatsapp"></i> Sifariş Et (WhatsApp)
+</button>
+    <!-- MƏHSUL MODAL PƏNCƏRƏSİ -->
+    <div id="product-modal" class="product-modal">
+        <style>
+            .product-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+            .modal-content { background: #fff; width: 90%; max-width: 500px; border-radius: 24px; overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+            .modal-close { position: absolute; top: 15px; right: 20px; background: #fff; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: #333; z-index: 10; }
+            .modal-img { width: 100%; height: 250px; object-fit: cover; }
+            .modal-body { padding: 30px; }
+            .modal-body h3 { margin: 0 0 10px 0; font-size: 1.6rem; color: #2b1810; }
+            .modal-price { font-size: 1.3rem; font-weight: 600; color: #8c6a5c; margin-bottom: 15px; display: block; }
+            .modal-desc { color: #705c53; line-height: 1.6; margin-bottom: 25px; }
+            body.dark-theme .modal-content { background: #1e1e1e; color: #fff; }
+            body.dark-theme .modal-body h3 { color: #f5f0eb; }
+            body.dark-theme .modal-desc { color: #b0a59e; }
+        </style>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+            <img src="" id="modal-img" class="modal-img" alt="Məhsul">
+            <div class="modal-body">
+                <h3 id="modal-title">Məhsul Adı</h3>
+                <span id="modal-price" class="modal-price">0.00 AZN</span>
+                <p id="modal-desc" class="modal-desc">Məhsul haqqında ətraflı məlumat.</p>
+                <button class="btn" id="modal-add-btn" style="width: 100%; border: none; padding: 12px; font-weight: 600; cursor: pointer;">Səbətə Əlavə Et</button>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- JAVASCRIPT KODLARI -->
+    <script>
+        function sendWhatsAppOrder() {
+    if (typeof cart === 'undefined' || cart.length === 0) {
+        alert('Səbətiniz boşdur!');
+        return;
+    }
+
+    const phoneNumber = "994703710777"; 
+    let message = "🛒 *YENİ SİFARİŞ*\n\n";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        message += `${index + 1}. *${item.name}* - ${item.quantity} ədəd (${itemTotal.toFixed(2)} AZN)\n`;
+    });
+
+    message += `\n💰 *Ümumi məbləğ:* ${total.toFixed(2)} AZN`;
+
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+
+    cart = [];
+    if (typeof updateCartUI === 'function') updateCartUI();
+    const cartSidebar = document.getElementById('cart-sidebar') || document.querySelector('.cart-sidebar');
+    if (cartSidebar) cartSidebar.classList.remove('open');
+}
+        // --- 1. NAVİQASİYA AKTİVLİK EFFEKTİ ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- 2. REJİM DƏYİŞDİRİCİ ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeIcon.className = 'fas fa-sun';
+        }
+
+        // --- 3. SƏBƏT SİSTEMİ (PANEL AÇILMA VƏ BAĞLANMA HADİSƏLƏRİ) ---
+        let cart = [];
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCart = document.getElementById('close-cart');
+        const cartCount = document.getElementById('cart-count');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+
+        // Səbət düyməsinə basanda paneli açır
+        cartToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cartSidebar.classList.add('open');
+        });
+
+        // X düyməsinə basanda paneli bağlayır
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+
+        // Ekranın boş yerinə basanda səbəti bağlayır
+        document.addEventListener('click', (e) => {
+            if (!cartSidebar.contains(e.target) && !cartToggle.contains(e.target)) {
+                cartSidebar.classList.remove('open');
+            }
+        });
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartUI();
+            // Məhsul əlavə olunanda səbət panelini avtomatik göstər
+            cartSidebar.classList.add('open');
+        }
+
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            cartItemsList.innerHTML = '';
+            let total = 0;
+            let count = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                count += item.quantity;
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name} (x${item.quantity})</h4>
+                        <span>${(item.price * item.quantity).toFixed(2)} AZN</span>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart('${item.name}')"><i class="fas fa-trash"></i></button>
+                `;
+                cartItemsList.appendChild(li);
+            });
+            cartCount.textContent = count;
+            cartTotalPrice.textContent = total.toFixed(2) + ' AZN';
+        }
+
+       function checkout() {
+    if (cart.length === 0) { 
+        alert('Səbətiniz boşdur!'); 
+        return; 
+    }
+
+    // 1. WhatsApp nömrəni bura yaz (ölkə kodu ilə, məsələn: 994703710777)
+    const phoneNumber = "994703710777"; 
+
+    // 2. Mesajın başlığı
+    let message = "🛒 *YENİ SİFARİŞ*\n\n";
+
+    // 3. Səbətdəki hər bir məhsulu mesaja əlavə edirik
+    let total = 0;
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        message += `${index + 1}. *${item.name}* - ${item.quantity} ədəd (${itemTotal.toFixed(2)} AZN)\n`;
+    });
+
+    // 4. Ümumi məbləği mesaja əlavə edirik
+    message += `\n💰 *Ümumi məbləğ:* ${total.toFixed(2)} AZN`;
+
+    // 5. Mesajı WhatsApp linki üçün uyğun formata salırıq (URL encode)
+    const encodedMessage = encodeURIComponent(message);
+
+    // 6. WhatsApp çatanı yeni pəncərədə açırıq
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    window.open(whatsappURL, '_blank');
+
+    // Optional: Sifariş göndərildikdən sonra səbəti təmizləyib paneli bağlaya bilərsən
+    cart = [];
+    updateCartUI();
+    cartSidebar.classList.remove('open');
+}
+
+        // --- 4. AXTARIŞ ---
+        function filterMenu() {
+            const searchInput = document.getElementById('menuSearch').value.toLowerCase();
+            const menuCards = document.querySelectorAll('.modern-menu-card');
+            menuCards.forEach(card => {
+                const items = card.querySelectorAll('.modern-menu-item');
+                let hasItem = false;
+                items.forEach(item => {
+                    const itemName = item.querySelector('.modern-item-name').textContent.toLowerCase();
+                    if (itemName.includes(searchInput)) {
+                        item.style.display = 'flex';
+                        hasItem = true;
+                    } else { item.style.display = 'none'; }
+                });
+                card.style.display = hasItem ? 'block' : 'none';
+            });
+        }
+
+        // --- 5. MODAL ---
+        const productModal = document.getElementById('product-modal');
+        function openProductModal(name, price, desc, imgSrc) {
+            document.getElementById('modal-title').textContent = name;
+            document.getElementById('modal-price').textContent = price;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-img').src = imgSrc;
+            document.getElementById('modal-add-btn').onclick = function() {
+                addToCart(name, parseFloat(price));
+                closeProductModal();
+            };
+            productModal.style.display = 'flex';
+        }
+        function closeProductModal() { productModal.style.display = 'none'; }
+        window.onclick = function(e) { if (e.target === productModal) closeProductModal(); }
+
+        // --- 6. ANİMASİYA ---
+        const scrollAnimateElements = document.querySelectorAll('.scroll-animate');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+        }, { threshold: 0.1 });
+        scrollAnimateElements.forEach(el => observer.observe(el));
+        window.addEventListener('DOMContentLoaded', () => {
+            const fm = document.querySelector('.full-menu');
+            if(fm) fm.classList.add('show');
+        });
+    </script>
+   
+</body>
+<script>
+    function toggleBackgroundMusic() {
+    var music = document.getElementById('bg-music');
+    var icon = document.getElementById('music-icon');
+    var text = document.getElementById('music-text');
+
+    if (music.paused) {
+        music.play();
+        icon.className = "fas fa-pause";
+        text.innerText = "Musiqini Dayandır";
+    } else {
+        music.pause();
+        icon.className = "fas fa-music";
+        text.innerText = "Fon Musiqisi";
+    }
+}
+    // Rəylər bölməsini açıb-bağlayan funksiya
+    function toggleReviewsSection() {
+        var section = document.getElementById('hidden-reviews-section');
+        if (section.style.display === 'none') {
+            section.style.display = 'block';
+        } else {
+            section.style.display = 'none';
+        }
+    }
+
+    // Yeni rəyi siyahıya əlavə edən funksiya
+    function submitReview(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('reviewer-name').value;
+        const rating = document.getElementById('reviewer-rating').value;
+        const text = document.getElementById('reviewer-text').value;
+
+        const container = document.getElementById('reviews-container');
+
+        const newReview = document.createElement('div');
+        newReview.className = 'review-card';
+        newReview.innerHTML = `
+            <div class="review-stars">${rating}</div>
+            <p class="review-text">"${text}"</p>
+            <span class="review-author">— ${name}</span>
+        `;
+
+        container.prepend(newReview);
+        document.getElementById('review-form').reset();
+        alert('Rəyiniz üçün təşəkkür edirik!');
+    }
+</script>
+</html>
